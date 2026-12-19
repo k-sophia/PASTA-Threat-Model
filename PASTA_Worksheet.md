@@ -34,15 +34,21 @@ Prioritize SQL for proper payment handling and avoidance of SQL injection to pre
 
 *Note: The diagram is provided by the course*
 
-- **Data Flow:** User searches for a string → Product search process handles the query (via API) → Database returns listings → results shown back to the user
+- **Use Case:** Search for sneakers and view current inventory listings
 - **App Entry:** User search interface (sent through the API)
+- **Data Flow:** User searches for a string → Product search process handles the query (via API) → Database returns listings → results shown back to the user
+
 - **Data Sources:** SQL database (sneaker and seller inventory listings)
+- **Assets:**
+    - Sneaker and seller inventory
+    - Credentials and payment data (not related to diagram)
+
 - **Trust Boundaries:**
-  - Between the User and Product search process:
-    - Raw user input enters without validation (accepted as safe)
-    - PKI/TLS encryption for data in transit (trusts transport encryption)
-  - Between the Product search process and Database:
-    - Querying the database without prepared statements (assumes query string is safely prepared)
+    - Between the User and Product search process:
+        - Raw user input enters without validation (accepted as safe)
+        - PKI/TLS encryption for data in transit (trusts transport encryption)
+    - Between the Product search process and Database:
+        - Querying the database without prepared statements (assumes query string is safely prepared)
 
 ## IV. Threat analysis
 
