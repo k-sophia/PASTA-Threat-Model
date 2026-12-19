@@ -34,6 +34,25 @@ Prioritize SQL for proper payment handling and avoidance of SQL injection to pre
 
 *Note: The diagram is provided by the course*
 
+- **Data Flow:** User searches for a string → Product search process handles the query (via API) → Database returns listings → results shown back to the user
+- **App Entry:** User search interface (sent through the API)
+- **Data Sources:** SQL database (sneaker and seller inventory listings)
+- **Trust Boundaries:** 
+    - Between the User and Product search process:
+        - user input (i guess currnetly trues and not have prepared statments? idk wording)
+        - PLI TLK encryption for transit
+     - Between the Product search process and Database (querying database)
+
+- **Data Flow:** User searches for a string → Product search process handles the query (via API) → Database returns listings → results shown back to the user
+- **App Entry:** User search interface (sent through the API)
+- **Data Sources:** SQL database (sneaker and seller inventory listings)
+- **Trust Boundaries:**
+  - Between the User and Product search process:
+    - Raw user input enters without validation (accepted as safe)
+    - PKI/TLS encryption for data in transit (trusts transport encryption)
+  - Between the Product search process and Database:
+    - Querying the database without prepared statements (assumes query string is safely prepared)
+
 ## IV. Threat analysis
 
 List 2 types of threats in the PASTA worksheet that are risks to the information being handled by the application.
