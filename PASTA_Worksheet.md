@@ -90,6 +90,8 @@ _______
 
 ![PASTA Attack Tree](./attack_tree.png)
 
+*Note: The diagram is provided by the course*
+
 ## VII. Risk analysis and impact
 
 List 4 security controls that you’ve learned about that can reduce risk.
